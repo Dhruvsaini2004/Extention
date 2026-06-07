@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartFill Test - Google Forms Simulation</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+      margin: 0;
+    }
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+    h1 {
+      margin: 0 0 30px 0;
+      font-size: 28px;
+      color: #202124;
+    }
+    .form-section {
+      margin-bottom: 30px;
+    }
+    .form-section:last-child {
+      margin-bottom: 0;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #202124;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #d3d3d3;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #4285f4;
+      box-shadow: inset 0 0 0 1px #4285f4;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .hint {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+    button {
+      background: #4285f4;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #357ae8;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>SmartFill Test Form (Google Forms Style)</h1>
+    
+    <form id="testForm">
+      <div class="form-section">
+        <label for="fullName">1. Full Name *</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+        <div class="hint">This is your official name as per your documents.</div>
+      </div>
+
+      <div class="form-section">
+        <label for="email">2. Email Address *</label>
+        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+        <div class="hint">We will use this to contact you.</div>
+      </div>
+
+      <div class="form-section">
+        <label for="phone">3. Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 XXXXXXXXXX">
+        <div class="hint">Include country code if international.</div>
+      </div>
+
+      <div class="form-section">
+        <label for="college">4. College/University Name *</label>
+        <input type="text" id="college" name="college" placeholder="Your college name" required>
+      </div>
+
+      <div class="form-section">
+        <label for="branch">5. Branch/Stream *</label>
+        <select id="branch" name="branch" required>
+          <option value="">-- Select your branch --</option>
+          <option value="CSE">Computer Science Engineering (CSE)</option>
+          <option value="ECE">Electronics and Communication Engineering (ECE)</option>
+          <option value="ME">Mechanical Engineering (ME)</option>
+          <option value="CE">Civil Engineering (CE)</option>
+          <option value="EE">Electrical Engineering (EE)</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-section">
+        <label for="cgpa">6. Current CGPA</label>
+        <input type="text" id="cgpa" name="cgpa" placeholder="e.g., 8.5">
+      </div>
+
+      <div class="form-section">
+        <label for="skills">7. Key Skills *</label>
+        <input type="text" id="skills" name="skills" placeholder="e.g., Java, Python, Web Development" required>
+        <div class="hint">Comma-separated list.</div>
+      </div>
+
+      <div class="form-section">
+        <label for="aboutYou">8. Tell us about yourself *</label>
+        <textarea id="aboutYou" name="aboutYou" placeholder="Share a bit about your background, interests, and why you're applying..." required></textarea>
+        <div class="hint">2-3 sentences is fine. Be genuine.</div>
+      </div>
+
+      <div class="form-section">
+        <label for="whyJoin">9. Why do you want to join our company? *</label>
+        <textarea id="whyJoin" name="whyJoin" placeholder="What excites you about this opportunity?" required></textarea>
+        <div class="hint">Tell us what drew you to this role.</div>
+      </div>
+
+      <div class="form-section">
+        <label for="experience">10. Relevant Experience or Projects</label>
+        <textarea id="experience" name="experience" placeholder="Describe any relevant projects or internship experience..."></textarea>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('testForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Form submitted (test only).');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+#smartfill-modal-overlay {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#smartfill-modal {
+  width: 340px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+}
+
+#smartfill-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+#smartfill-modal-logo {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6366f1;
+}
+
+#smartfill-modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  font-size: 14px;
+  padding: 0;
+}
+
+#smartfill-modal-label-text {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0 0 4px 0;
+}
+
+#smartfill-modal-field-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 12px 0;
+}
+
+#smartfill-modal-input {
+  width: 100%;
+  height: 80px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  resize: none;
+  box-sizing: border-box;
+  outline: none;
+  font-family: inherit;
+}
+
+#smartfill-modal-input:focus {
+  border-color: #6366f1;
+}
+
+#smartfill-modal-hint {
+  font-size: 11px;
+  color: #9ca3af;
+  margin: 6px 0 12px 0;
+}
+
+#smartfill-modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+#smartfill-modal-skip {
+  background: none;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+#smartfill-modal-submit {
+  background: #6366f1;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+#smartfill-modal-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#smartfill-modal-status {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 8px 0 0 0;
+  min-height: 16px;
+  text-align: center;
+}

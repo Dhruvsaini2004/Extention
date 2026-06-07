@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartFill Test - Typeform Simulation</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #root {
+      width: 100%;
+    }
+    .typeform-container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    h1 {
+      margin: 0 0 30px 0;
+      color: #333;
+      font-size: 24px;
+    }
+    .question-group {
+      margin-bottom: 25px;
+    }
+    .question-label {
+      display: block;
+      font-size: 16px;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 12px;
+    }
+    .question-input {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    .question-input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    textarea.question-input {
+      resize: vertical;
+      min-height: 100px;
+    }
+    select.question-input {
+      cursor: pointer;
+    }
+    .question-hint {
+      font-size: 13px;
+      color: #999;
+      margin-top: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #5568d3;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+    // Simple React component simulating Typeform UX with React-controlled inputs
+    const { useState } = React;
+
+    function TypeformTest() {
+      const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        phone: '',
+        college: '',
+        branch: '',
+        cgpa: '',
+        skills: '',
+        aboutYou: '',
+        whyJoin: '',
+        experience: ''
+      });
+
+      const handleChange = (field, value) => {
+        setFormData(prev => ({ ...prev, [field]: value }));
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        alert('Form submitted (test only).');
+      };
+
+      return React.createElement('div', { className: 'typeform-container' },
+        React.createElement('h1', null, 'SmartFill Test - Typeform Style'),
+        React.createElement('form', { onSubmit: handleSubmit },
+          React.createElement('div', { className: 'question-group' },
+            React.createElement('label', { className: 'question-label' }, '1. What\'s your name?'),
+            React.createElement('input', {
+              className: 'question-input',
+              type: 'text',
+              value: formData.name,
+              onChange: (e) => handleChange('name', e.target.value),
+              placeholder: 'Enter your full name'
+            }),
+            React.createElement('div', { className: 'question-hint' }, 'This helps us address you personally.')
+          ),
+          React.createElement('div', { className: 'question-group' },
+            React.createElement('label', { className: 'question-label' }, '2. Email address?'),
+            React.createElement('input', {
+              className: 'question-input',
+              type: 'email',
+              value: formData.email,
+              onChange: (e) => handleChange('email', e.target.value),
+              placeholder: 'your.email@example.com'
+            })
+          ),
+          React.createElement('div', { className: 'question-group' },
+            React.createElement('label', { className: 'question-label' }, '3. Phone number'),
+            React.createElement('input', {
+              className: 'question-input',
+              type: 'tel',
+              value: formData.phone,
+              onChange: (e) => handleChange('phone', e.target.value),
+              placeholder: '+91 XXXXXXXXXX'
+            })
+          ),
+          React.createElement('div', { className: 'question-group' },
+            React.createElement('label', { className: 'question-label' }, '4. College/University'),
+            React.createElement('input', {
+              className: 'question-input',
+              type: 'text',
+              value: formData.college,
+              onChange: (e) => handleChange('college', e.target.value),
+              placeholder: 'Your college name'
+            })
+          ),
+          React.createElement('div', { className: 'question-group' },
+            React.createElement('label', { className: 'question-label' }, '5. Your branch/stream'),
+            React.createElement('select', {
+              className: 'question-input',
+              value: formData.branch,
+              onChange: (e) => handleChange('branch', e.target.value)
+            },
+              React.createElement('option', { value: '' }, '-- Select your branch --'),
+              React.createElement('option', { value: 'CSE' }, 'Computer Science Engineering (CSE)'),
+              React.createElement('option', { value: 'ECE' }, 'Electronics and Communication (ECE)'),
+              React.createElement('option', { value: 'ME' }, 'Mechanical Engineering (ME)'),
+              React.createElement('option', { value: 'CE' }, 'Civil Engineering (CE)'),
+              React.createElement('option', { value: 'EE' }, 'Electrical Engineering (EE)'),
+              React.createElement('option', { value: 'Other' }, 'Other')
+            )
+          ),
+          React.createElement('div', { className: 'question-group' },
+            React.createElement('label', { className: 'question-label' }, '6. Current CGPA'),
+            React.createElement('input', {
+              className: 'question-input',
+              type: 'text',
+              value: formData.cgpa,
+              onChange: (e) => handleChange('cgpa', e.target.value),
+              placeholder: 'e.g., 8.5'
+            })
+          ),
+          React.createElement('div', { className: 'question-group' },
+            React.createElement('label', { className: 'question-label' }, '7. Your key skills'),
+            React.createElement('input', {
+              className: 'question-input',
+              type: 'text',
+              value: formData.skills,
+              onChange: (e) => handleChange('skills', e.target.value),
+              placeholder: 'Java, Python, Web Development, etc.'
+            })
+          ),
+          React.createElement('div', { className: 'question-group' },
+            React.createElement('label', { className: 'question-label' }, '8. Tell us about yourself'),
+            React.createElement('textarea', {
+              className: 'question-input',
+              value: formData.aboutYou,
+              onChange: (e) => handleChange('aboutYou', e.target.value),
+              placeholder: 'Share your background and interests...'
+            })
+          ),
+          React.createElement('div', { className: 'question-group' },
+            React.createElement('label', { className: 'question-label' }, '9. Why do you want to join us?'),
+            React.createElement('textarea', {
+              className: 'question-input',
+              value: formData.whyJoin,
+              onChange: (e) => handleChange('whyJoin', e.target.value),
+              placeholder: 'What excites you about this opportunity?'
+            })
+          ),
+          React.createElement('div', { className: 'question-group' },
+            React.createElement('label', { className: 'question-label' }, '10. Share relevant experience'),
+            React.createElement('textarea', {
+              className: 'question-input',
+              value: formData.experience,
+              onChange: (e) => handleChange('experience', e.target.value),
+              placeholder: 'Projects, internships, achievements...'
+            })
+          ),
+          React.createElement('button', { type: 'submit' }, 'Submit Form')
+        )
+      );
+    }
+
+    ReactDOM.render(React.createElement(TypeformTest), document.getElementById('root'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SmartFill — Profile</title>
+    <style> body{font-family: Arial;padding:16px; max-width:700px;} label{display:block;margin-top:8px} input,textarea{width:100%;padding:8px;margin-top:4px} button{margin-top:12px;padding:8px} </style>
+  </head>
+  <body>
+    <h2>Profile</h2>
+    <p style="font-size:13px;color:#666">Import your reference MD file or fill manually. The more complete your profile, the more fields SmartFill can auto-fill.</p>
+    <h3>Personal</h3>
+    <label>Full Name<input id="fullName"></label>
+    <label>Email<input id="email"></label>
+    <label>Phone<input id="phone"></label>
+    <label>City<input id="city"></label>
+    <label>LinkedIn<input id="linkedin" placeholder="linkedin.com/in/..."></label>
+    <label>GitHub<input id="github" placeholder="github.com/..."></label>
+    <h3>Education</h3>
+    <label>College<input id="college"></label>
+    <label>Degree<input id="degree" placeholder="B.Tech"></label>
+    <label>Branch<input id="branch" placeholder="Computer Science and Engineering"></label>
+    <label>Duration<input id="duration" placeholder="2023 - 2027"></label>
+    <label>Current Year<input id="currentYear" placeholder="4th Year"></label>
+    <label>CGPA<input id="cgpa" placeholder="7.63"></label>
+    <label>Graduation Year<input id="graduationYear" placeholder="2027"></label>
+    <h3>Skills</h3>
+    <label>Languages<input id="languages" placeholder="C, C++, JavaScript"></label>
+    <label>Frontend<input id="frontend" placeholder="React.js, HTML, CSS, Tailwind CSS"></label>
+    <label>Backend<input id="backend" placeholder="Node.js, Express.js"></label>
+    <label>Databases<input id="databases" placeholder="MongoDB, MySQL"></label>
+    <label>Tools<input id="tools" placeholder="Git, GitHub"></label>
+    <label>Skills (comma-separated)<input id="skills" placeholder="React.js, Node.js, MongoDB, JavaScript"></label>
+    <h3>About & Career</h3>
+    <label>About Me<textarea id="aboutMe" style="height:60px"></textarea></label>
+    <label>Career Goal<input id="careerGoal"></label>
+    <label>Preferred Role<input id="preferredRole" placeholder="Full-Stack Developer / SDE"></label>
+    <label>Strengths<textarea id="strengths" style="height:60px"></textarea></label>
+    <label>Weakness<textarea id="weakness" style="height:60px"></textarea></label>
+    <label>Why Hire<textarea id="whyHire" style="height:60px"></textarea></label>
+    <h3>Projects (one per line: name - description - tech stack)</h3>
+    <textarea id="projects" style="height:100px;width:100%" placeholder="SnapTick - AI attendance system - React.js, Node.js, MongoDB&#10;TransIt - Expense tracker - React.js, Node.js, MongoDB"></textarea>
+    <h3>Certifications (one per line)</h3>
+    <textarea id="certifications" style="height:60px;width:100%" placeholder="AWS - Introduction to Generative AI&#10;AWS - Foundations of Prompt Engineering"></textarea>
+    <button id="save">Save</button>
+    <button id="importBtn" style="margin-left:8px;">Import JSON / Markdown</button>
+    <div id="status" style="margin-top:8px;color:green"></div>
+    <input id="importFile" type="file" accept=".json,.md,text/markdown,text/plain" style="display:none" />
+
+    <script src="profile.js"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SmartFill</title>
+    <style>
+      body { font-family: Arial, sans-serif; width: 300px; padding: 12px; }
+      button { display:block; width:100%; padding:10px; margin-top:8px }
+    </style>
+  </head>
+  <body>
+    <h3>SmartFill</h3>
+    <button id="fill">Fill This Form</button>
+    <div style="margin-top:8px">
+      <a id="editProfile" href="#">Edit My Profile</a>
+    </div>
+    <div style="margin-top:12px">
+      <strong>Memory</strong>
+      <div id="memoryList" style="max-height:120px; overflow-y:auto; margin-top:6px; border:1px solid #eee; padding:6px; border-radius:6px; font-size:13px"></div>
+      <!-- Removed Clear Memory button per user request -->
+      <button id="editDetails" style="margin-top:8px;">Edit Details</button>
+      <div id="inlineEdit" style="display:none; margin-top:8px; border:1px solid #eee; padding:8px; border-radius:6px">
+        <label>Full Name<input id="pf_fullName" style="width:100%"></label>
+        <label>Email<input id="pf_email" style="width:100%"></label>
+        <label>Phone<input id="pf_phone" style="width:100%"></label>
+        <label>College<input id="pf_college" style="width:100%"></label>
+        <label>Branch<input id="pf_branch" style="width:100%"></label>
+        <label>CGPA<input id="pf_cgpa" style="width:100%"></label>
+        <label>Skills<input id="pf_skills" style="width:100%" placeholder="Java, Python, Web Dev..."></label>
+        <label>Projects (one per line: name - description)<textarea id="pf_projects" style="width:100%;height:60px"></textarea></label>
+        <label>About Me<textarea id="pf_aboutMe" style="width:100%;height:60px"></textarea></label>
+        <div style="display:flex; gap:8px; margin-top:8px">
+          <button id="inlineSave" style="flex:1">Save</button>
+          <button id="inlineCancel" style="flex:1">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:12px; border-top:1px solid #ddd; padding-top:8px">
+      <details>
+        <summary style="cursor:pointer; font-weight:bold; font-size:13px">⚙️ Backend Settings</summary>
+        <div style="margin-top:6px">
+          <label style="font-size:12px; display:block; margin-bottom:4px">Backend URL:</label>
+          <input id="backendUrl" type="url" placeholder="http://localhost:3000" style="width:100%; padding:6px; font-size:12px">
+          <div style="display:flex; gap:6px; margin-top:6px">
+            <button id="saveBackendUrl" style="font-size:12px; padding:6px">Save</button>
+            <span id="backendStatus" style="font-size:11px; color:#666; display:flex; align-items:center"></span>
+          </div>
+        </div>
+      </details>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
